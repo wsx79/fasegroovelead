@@ -58,7 +58,7 @@ Le versioni di sviluppo sono in **[Actions](https://github.com/wsx79/fasegroovel
 |---|---|---|
 | Windows 10/11 (64 bit) | `FaseGrooveLead-Windows-Setup.exe` (installer, consigliato) | VST3 + Standalone |
 | Windows 10/11 (64 bit) | `FaseGrooveLead-Windows.zip` | VST3 + Standalone (installazione manuale) |
-| macOS 10.13+ (Intel e Apple Silicon) | `FaseGrooveLead-macOS.zip` | VST3 + AU + Standalone |
+| macOS 11+ (Intel e Apple Silicon) | `FaseGrooveLead-macOS.zip` | VST3 + AU + Standalone |
 | Linux | `FaseGrooveLead-Linux.zip` | VST3 + Standalone |
 
 Per installarlo segui la [guida](docs/GUIDA.md#1-installazione).
