@@ -21,7 +21,7 @@
 
 ---
 
-**Current version: [v0.1.0](https://github.com/wsx79/fasegroovelead/releases/tag/v0.1.0).** Shared buttons, menus, colours and layout follow the Fase Groove family.
+**Current version: [v0.2.0](https://github.com/wsx79/fasegroovelead/releases/tag/v0.2.0).** Shared buttons, menus, colours and layout follow the Fase Groove family.
 
 **Fase Groove Lead** writes **monophonic lead melodies in MIDI**, alongside
 [Fase Groove Piano](https://github.com/wsx79/fasegroovepiano),

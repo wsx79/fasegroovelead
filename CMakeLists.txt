@@ -9,7 +9,7 @@ if(CMAKE_HOST_APPLE OR CMAKE_SYSTEM_NAME STREQUAL "Darwin")
     endif()
 endif()
 
-project(FaseGrooveLead VERSION 0.1.3 LANGUAGES C CXX)
+project(FaseGrooveLead VERSION 0.2.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -46,7 +46,7 @@ if(FGL_BUILD_PLUGIN)
         include(FetchContent)
         FetchContent_Declare(JUCE
             GIT_REPOSITORY https://github.com/juce-framework/JUCE.git
-            GIT_TAG 8.0.9
+            GIT_TAG 8.0.18-security
             GIT_SHALLOW TRUE)
         FetchContent_MakeAvailable(JUCE)
     endif()

@@ -4,6 +4,11 @@
 
 All notable changes to **Fase Groove Lead**.
 
+## [0.2.0] — 2026-12-17
+
+- Windows writes the same patterns as macOS and Linux: a lick's bar and step were drawn in one expression, in an order C++ leaves open, and the Windows build placed them elsewhere.
+- JUCE 8.0.18-security: protection against malformed audio and image files, invalid input from VST3, AU and other hosts, ZIP entries through symbolic links, deeply nested JSON, XML and saved state, and overflows with very large strings and buffers.
+
 ## [0.1.3] — 2026-11-01
 
 - Fix macOS builds incorrectly requiring the runner OS (macOS 26, or 15 for Arranger). Apply the macOS 11 deployment target before compiler initialization, including existing CMake caches.

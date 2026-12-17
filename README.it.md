@@ -21,7 +21,7 @@
 
 ---
 
-**Versione attuale: [v0.1.0](https://github.com/wsx79/fasegroovelead/releases/tag/v0.1.0).** Pulsanti, menu, colori e disposizione seguono la famiglia Fase Groove.
+**Versione attuale: [v0.2.0](https://github.com/wsx79/fasegroovelead/releases/tag/v0.2.0).** Pulsanti, menu, colori e disposizione seguono la famiglia Fase Groove.
 
 **Fase Groove Lead** scrive **melodie soliste monofoniche in MIDI**, accanto a
 [Fase Groove Piano](https://github.com/wsx79/fasegroovepiano),
