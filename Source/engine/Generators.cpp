@@ -1146,7 +1146,12 @@ LeadPattern makeSectionVariation (const LeadPattern& source, std::uint32_t seed)
         }
 
     if (allowRun && r.chance (0.4f) && len >= 16)
-        p[Lane::lick][(size_t) (r.nextInt (len / 16) * 16 + (grid16 ? r.pick ({ 7, 11, 13, 15 }) : r.pick ({ 6, 10, 14 })))] = 'x';
+    {
+        // two draws, one per statement: C++ leaves the order of a + b open and MSVC took the other one
+        const int bar = r.nextInt (len / 16);
+        const int step = grid16 ? r.pick ({ 7, 11, 13, 15 }) : r.pick ({ 6, 10, 14 });
+        p[Lane::lick][(size_t) (bar * 16 + step)] = 'x';
+    }
 
     return makeVariation (p, seed + 7);
 }
