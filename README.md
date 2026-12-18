@@ -21,7 +21,7 @@
 
 ---
 
-**Current version: [v0.2.0](https://github.com/wsx79/fasegroovelead/releases/tag/v0.2.0).** Shared buttons, menus, colours and layout follow the Fase Groove family.
+**Current version: [v0.3.0](https://github.com/wsx79/fasegroovelead/releases/tag/v0.3.0).** Shared buttons, menus, colours and layout follow the Fase Groove family.
 
 **Fase Groove Lead** writes **monophonic lead melodies in MIDI**, alongside
 [Fase Groove Piano](https://github.com/wsx79/fasegroovepiano),
@@ -137,7 +137,7 @@ libxext-dev libfreetype-dev libfontconfig1-dev libxcomposite-dev`.
 1. Add the new version at the top of [CHANGELOG.md](CHANGELOG.md) and
    [CHANGELOG.it.md](CHANGELOG.it.md), and update `VERSION` in `CMakeLists.txt`.
 2. On GitHub open **Actions → Build → Run workflow** and enter the version in *release_tag*
-   (e.g. `v0.2.0`), or push a tag: `git tag v0.2.0 && git push origin v0.2.0`.
+   (e.g. `v0.3.0`), or push a tag: `git tag v0.3.0 && git push origin v0.3.0`.
 
 macOS signing and notarization work as in Fase Groove Piano (repository secrets
 `MACOS_CERTIFICATE`, `MACOS_CERTIFICATE_PASSWORD`, `MACOS_SIGN_IDENTITY`, `APPLE_ID`,

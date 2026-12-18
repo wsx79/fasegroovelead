@@ -4,6 +4,10 @@
 
 All notable changes to **Fase Groove Lead**.
 
+## [0.3.0] — 2026-12-18
+
+- Accessibility: buttons and knobs have names for screen readers (their tooltip or caption), from the shared module.
+
 ## [0.2.0] — 2026-12-17
 
 - Windows writes the same patterns as macOS and Linux: a lick's bar and step were drawn in one expression, in an order C++ leaves open, and the Windows build placed them elsewhere.

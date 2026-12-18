@@ -4,6 +4,10 @@
 
 Tutte le novità di **Fase Groove Lead**.
 
+## [0.3.0] — 2026-12-18
+
+- Accessibilità: pulsanti e manopole hanno un nome per i lettori di schermo (il loro tooltip o la didascalia), dal modulo comune.
+
 ## [0.2.0] — 2026-12-17
 
 - Windows scrive gli stessi pattern di macOS e Linux: battuta e passo di un lick erano estratti in un'unica espressione, in un ordine che il C++ lascia aperto, e la build Windows li metteva altrove.

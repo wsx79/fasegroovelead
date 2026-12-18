@@ -2,7 +2,7 @@
 
 *🇬🇧 [English guide](GUIDE.md)*
 
-Questa guida descrive la [v0.2.0](https://github.com/wsx79/fasegroovelead/releases/tag/v0.2.0). Pulsanti, menu, colori e disposizione seguono gli altri strumenti della famiglia; le corsie sono dedicate alla melodia solista.
+Questa guida descrive la [v0.3.0](https://github.com/wsx79/fasegroovelead/releases/tag/v0.3.0). Pulsanti, menu, colori e disposizione seguono gli altri strumenti della famiglia; le corsie sono dedicate alla melodia solista.
 
 **Preset Arranger:** i tredici stili `Arranger: …` usano i profili comuni della famiglia. Scegli lo stesso genere negli altri strumenti e usa LINK per tempo e trasporto; attiva KEY per condividere tonalità e scala.
 

@@ -65,6 +65,7 @@ Knob::Knob (juce::AudioProcessorValueTreeState& state, const juce::String& param
 
     styleCaption (label, caption);
     Localisation::bindLabel (label, caption);
+    slider.setTitle (tr (caption));   // the knob's name for screen readers
     label.setJustificationType (juce::Justification::centred);
     addAndMakeVisible (label);
 }

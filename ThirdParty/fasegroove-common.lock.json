@@ -6,14 +6,14 @@
     "CircleOfFifths.cpp": "10e0639062c291b30c4a6d2b1e0f6ce26e58e46a2b2c4081548b7339cb15fe2d",
     "CircleOfFifths.h": "8948c7fd00e9c2088d98dd0ed5da34899ce17587979664d2c040e95aa1a38ccf",
     "CommonTranslations.inc": "446880491285c31bd33548602fce5c41fa64b595cdf6ecd9452c45cb847d5709",
-    "EditorWidgets.cpp": "54d865ea8cf0dceb8e7f7b1cc268d9e309eb55d5000e2c909c7ba73570c3be93",
+    "EditorWidgets.cpp": "a2cce95c9ab55d002255e448f2f0437da2f01d588c053759a95778411f2fa8e7",
     "EditorWidgets.h": "4fd655e2945c99b21be69b97288c5840aabde69616dcb10c17d1795930c3cc77",
     "FamilyAudioEvidence.h": "d09c07366ac96aab871ad4cb983dadf8c7bb07c4ecf9ddc2b869d3b893f36b60",
     "FamilySoundProfiles.h": "1e43f9da7467e516253d4166227b794d20554e6658e579c86c65241a83d22581",
     "FamilyTheme.h": "7dca72811df19220d838fc64e8d2e8c1ce091aaef943f3ce6a071bc15b888342",
     "LinkClient.h": "069ff3d2a72e02258263c326a08bee94cf8c8ff589718e1a63123dc9fb08121c",
     "LinkFile.h": "f0e38b48595605647dcaf5c736dadcb3f1ad22077c637d2ac62ccd8c2adfb8b8",
-    "Localisation.cpp": "48d1f874c215be90e1211436ada08dd7acabb2188e7ed0096c1cae0efe39988e",
+    "Localisation.cpp": "2175a857b08ae1556eceb0710189d1a46392caad20fe3ea7f4524dab0e05f3c6",
     "Localisation.h": "b024bf85c6803e719356d7f2dc5c994fc88cd63a07520752b98f07c50f6ffa89",
     "MidiExport.h": "5f1da376503d4c9534c72206fe1869db1f741a3dc94ab4a62af22002d4963eca",
     "PlayClock.h": "7edc398b0f8e1d7dbee6e88cb7fc52395cf5e8628fb78499e3b603757a8a27be",
@@ -31,6 +31,6 @@
     "VerifyModule.py": "a6e81f096eb837f0dc667ad441557c016bec289ee650c78fe16e0038d93cc0dd"
   },
   "repository": "https://github.com/wsx79/fasegroove",
-  "revision": "abdd734523d727ac700817882f762188b64e7602",
+  "revision": "abd6a32b4e1f9d56780cf1db95cb3523ddc550db",
   "schema": 1
 }

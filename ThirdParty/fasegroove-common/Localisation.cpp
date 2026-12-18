@@ -199,6 +199,12 @@ void bindTip (juce::Component& c, const juce::String& english)
     {
         if (auto* client = dynamic_cast<juce::SettableTooltipClient*> (safe.getComponent()))
             client->setTooltip (tr (english));
+        // the tooltip is also the control's name for screen readers, unless it was given its own
+        if (safe != nullptr && (safe->getTitle().isEmpty() || safe->getProperties().getWithDefault ("fgTitleFromTip", false)))
+        {
+            safe->setTitle (tr (english));
+            safe->getProperties().set ("fgTitleFromTip", true);
+        }
     });
 }
 
