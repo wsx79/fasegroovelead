@@ -4,6 +4,10 @@
 
 All notable changes to **Fase Groove Lead**.
 
+## [Unreleased]
+
+- The groove generator knows three more genre rows, outside the browser (used by Fase Groove Arranger): Latin House (montuno lines), Techno (sparse offbeat stabs, a hypnotic 16th arp) and Electro House (syncopated stabs and power hits); their sections and fills follow Afro and Dance Stabs. The browser and every existing groove stay as they were.
+
 ## [0.3.0] — 2026-12-18
 
 - Accessibility: buttons and knobs have names for screen readers (their tooltip or caption), from the shared module.

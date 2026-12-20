@@ -4,6 +4,10 @@
 
 Tutte le novità di **Fase Groove Lead**.
 
+## [Non ancora rilasciato]
+
+- Il generatore di groove conosce tre righe di genere in più, fuori dal browser (le usa Fase Groove Arranger): Latin House (linee a montuno), Techno (stab radi in levare, arpeggio ipnotico in sedicesimi) ed Electro House (stab sincopati e power chord); sezioni e fill seguono Afro e Dance Stabs. Il browser e tutti i groove esistenti restano come prima.
+
 ## [0.3.0] — 2026-12-18
 
 - Accessibilità: pulsanti e manopole hanno un nome per i lettori di schermo (il loro tooltip o la didascalia), dal modulo comune.

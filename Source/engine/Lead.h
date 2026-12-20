@@ -190,6 +190,12 @@ const std::vector<LeadPattern>& leadPatterns();
 
 /** Genre headings of the groove menu, in display order. */
 const std::vector<const char*>& grooveCategories();
+/** Genre rows the generators know beyond the browser's categories (the styles a host arranger adds): 13 Latin House,
+    14 Techno, 15 Electro House. They have no presets and are not in the browser; their sections, fills and colours
+    follow their family (Latin the Afro rules, Techno and Electro the Dance Stabs rules), their grooves are their own. */
+constexpr int latinHouseRow = 13, technoRow = 14, electroHouseRow = 15, numGenreRows = 16;
+const char* genreRowName (int genre) noexcept;
+inline int genreFamily (int genre) noexcept { return genre == latinHouseRow ? 7 : (genre == technoRow || genre == electroHouseRow) ? 12 : genre; }
 int categoryIndex (const std::string& category) noexcept;   // -1 when unknown
 /** The presets of a genre (grooveCategories() index), worked out once; empty for an unknown genre. */
 const std::vector<int>& patternsOfCategory (int category);

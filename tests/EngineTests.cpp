@@ -103,6 +103,25 @@ int main()
     std::vector<GrooveEngine::Marker> markers;
     validate (GrooveEngine::renderArrangement (s, defaultArrangement(), &markers));
     CHECK (markers.size() == defaultArrangement().size());
+    // The genre rows past the browser (Latin House, Techno, Electro House): their own grooves, named, never the
+    // Dance Stabs or Afro groove of the same seed, and their family's section rules.
+    for (int row = latinHouseRow; row < numGenreRows; ++row)
+    {
+        CHECK (categoryIndex (genreRowName (row)) == row);
+        int differ = 0, playing = 0;
+        for (std::uint32_t seed = 1; seed <= 24; ++seed)
+        {
+            const auto mine = makeRandomPattern (seed, 0.5f, row);
+            const auto family = makeRandomPattern (seed, 0.5f, genreFamily (row));
+            CHECK (mine.category == genreRowName (row));
+            bool any = false;
+            for (const auto& line : mine.lanes) for (char c : line) any = any || (c != '.' && c != ' ');
+            playing += any ? 1 : 0;
+            differ += mine.lanes != family.lanes ? 1 : 0;
+        }
+        CHECK (playing == 24);
+        CHECK (differ >= 12);
+    }
     std::printf ("Lead engine: %d failures\n", failures);
     return failures == 0 ? 0 : 1;
 }
