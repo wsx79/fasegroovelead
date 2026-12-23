@@ -2,7 +2,7 @@
 
 *🇮🇹 [Guida in italiano](GUIDA.md)*
 
-This guide covers [v0.3.0](https://github.com/wsx79/fasegroovelead/releases/tag/v0.3.0). Buttons, menus, colours and layout follow the other family instruments; the lanes are dedicated to solo melody.
+This guide covers [v0.4.0](https://github.com/wsx79/fasegroovelead/releases/tag/v0.4.0). Buttons, menus, colours and layout follow the other family instruments; the lanes are dedicated to solo melody.
 
 **Arranger presets:** the thirteen `Arranger: …` styles use the shared family profiles. Choose the same genre in the other instruments and use LINK for tempo and transport; enable KEY to share key and scale.
 
@@ -160,6 +160,9 @@ same audio faders; open **EDITOR...** for the full grid, velocity, mixer and fil
   full song. Full loop includes harmony, rhythm, fills and variations.
 - **SAVE .MID...:** save the same MIDI clip to a chosen file. **SAVE .WAV...:** export the guide
   audio as a seamless loop, complete song or per-lane stems.
+- **Date and time:** every file you save or export has them in its name, for example
+  `Lead Groove 124bpm 8 bars 2026-12-23_18-05-42.mid`. If you leave them out in the save window, the
+  plug-in adds them. The files of one export share the same date.
 - **IMPORT...** (or drop a `.mid` on the window): imports its rhythm into suitable lanes and
   estimates the harmony of its first bars for the slots. It is a groove/harmony import, not an
   exact transcription: Lead generates pitches from the current motif, scale and harmony.

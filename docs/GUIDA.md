@@ -2,7 +2,7 @@
 
 *🇬🇧 [English guide](GUIDE.md)*
 
-Questa guida descrive la [v0.3.0](https://github.com/wsx79/fasegroovelead/releases/tag/v0.3.0). Pulsanti, menu, colori e disposizione seguono gli altri strumenti della famiglia; le corsie sono dedicate alla melodia solista.
+Questa guida descrive la [v0.4.0](https://github.com/wsx79/fasegroovelead/releases/tag/v0.4.0). Pulsanti, menu, colori e disposizione seguono gli altri strumenti della famiglia; le corsie sono dedicate alla melodia solista.
 
 **Preset Arranger:** i tredici stili `Arranger: …` usano i profili comuni della famiglia. Scegli lo stesso genere negli altri strumenti e usa LINK per tempo e trasporto; attiva KEY per condividere tonalità e scala.
 
@@ -162,6 +162,9 @@ gli stessi fader audio; **EDITOR...** apre griglia, velocity, mixer e fill a fin
   e variazioni, fino a quando tornano all'inizio insieme.
 - **SALVA .MID...:** salva la stessa clip in un file. **SALVA .WAV...:** esporta il suono guida
   come loop senza stacchi, brano completo o stem per corsia.
+- **Data e ora:** ogni file salvato o esportato le ha nel nome, ad esempio
+  `Lead Groove 124bpm 8 bars 2026-12-23_18-05-42.mid`. Se nella finestra di salvataggio non le scrivi,
+  le aggiunge il plugin. I file di uno stesso export hanno la stessa data.
 - **IMPORTA...** (o trascina un `.mid`): importa il ritmo nelle corsie adatte e stima l'armonia
   delle prime battute per gli slot. È un'importazione di groove e armonia, non una trascrizione
   esatta: Lead genera le altezze dal motivo, dalla scala e dall'armonia correnti.

@@ -4,8 +4,9 @@
 
 Tutte le novità di **Fase Groove Lead**.
 
-## [Non ancora rilasciato]
+## [0.4.0] — 2026-12-23
 
+- **Data e ora in ogni file.** Clip trascinate, MIDI salvati, brano intero, sezioni, WAV, stem, preset e groove hanno data e ora nel nome, ad esempio `Lead Groove 124bpm 8 bars 2026-12-23_18-05-42.mid`. I file di uno stesso export hanno la stessa data; il nome della traccia nella DAW resta senza. I file già salvati conservano il loro nome.
 - Il generatore di groove conosce tre righe di genere in più, fuori dal browser (le usa Fase Groove Arranger): Latin House (linee a montuno), Techno (stab radi in levare, arpeggio ipnotico in sedicesimi) ed Electro House (stab sincopati e power chord); sezioni e fill seguono Afro e Dance Stabs. Il browser e tutti i groove esistenti restano come prima.
 
 ## [0.3.0] — 2026-12-18

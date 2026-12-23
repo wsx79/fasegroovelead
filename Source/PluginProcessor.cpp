@@ -1526,7 +1526,7 @@ juce::MidiFile FaseGrooveLeadProcessor::createMidiClip (int bars, ClipPart part)
 {
     const auto settings = currentSettings();
     const double beats = clipLengthInBars (bars) * 4.0;
-    const auto name = clipFileName (bars, part).upToLastOccurrenceOf (".mid", false, false);
+    const auto name = clipName (bars, part);
 
     if (bars == songArrangement)
     {
@@ -1538,7 +1538,7 @@ juce::MidiFile FaseGrooveLeadProcessor::createMidiClip (int bars, ClipPart part)
     return midiFromEvents (fgl::GrooveEngine::renderClip (settings, beats), beats, nullptr, part, name);
 }
 
-juce::String FaseGrooveLeadProcessor::clipFileName (int bars, ClipPart part) const
+juce::String FaseGrooveLeadProcessor::clipName (int bars, ClipPart part) const
 {
     const auto settings = currentSettings();
     const auto groove = fgl::GrooveEngine::basePattern (settings).name;
@@ -1549,7 +1549,12 @@ juce::String FaseGrooveLeadProcessor::clipFileName (int bars, ClipPart part) con
     name << (bars == songArrangement ? juce::String (" Song") : " " + juce::String (clipLengthInBars (bars)) + " bars");
     if (part == ClipPart::tracks)
         name << " (tracks)";
-    return juce::File::createLegalFileName (name.replace ("'", "")) + ".mid";
+    return juce::File::createLegalFileName (name.replace ("'", ""));
+}
+
+juce::String FaseGrooveLeadProcessor::clipFileName (int bars, ClipPart part, juce::Time when) const
+{
+    return FaseGroove::FileStamp::add (clipName (bars, part), when) + ".mid";
 }
 
 juce::File FaseGrooveLeadProcessor::userFolder()
@@ -1633,8 +1638,8 @@ void FaseGrooveLeadProcessor::renderGuideAudio (const std::vector<fgl::NoteEvent
 
 juce::String FaseGrooveLeadProcessor::audioFileName (AudioExport mode, int bars) const
 {
-    const auto midiName = clipFileName (mode == AudioExport::song ? songArrangement : bars, ClipPart::all);
-    return midiName.upToLastOccurrenceOf (".mid", false, false) + (mode == AudioExport::stems ? " (stems)" : ".wav");
+    const auto name = clipName (mode == AudioExport::song ? songArrangement : bars, ClipPart::all);
+    return mode == AudioExport::stems ? FaseGroove::FileStamp::add (name + " (stems)") : FaseGroove::FileStamp::add (name) + ".wav";
 }
 
 juce::Array<juce::File> FaseGrooveLeadProcessor::writeAudio (AudioExport mode, int bars, const juce::File& target) const
@@ -1696,9 +1701,12 @@ juce::Array<juce::File> FaseGrooveLeadProcessor::writeAudio (AudioExport mode, i
     // Stems: one file per lane that plays.
     if (! target.createDirectory())
         return written;
+    // Every stem carries the date and time of its folder.
+    const auto folderStamp = FaseGroove::FileStamp::in (target.getFileName());
+    const auto stamp = " " + (folderStamp.isNotEmpty() ? folderStamp : FaseGroove::FileStamp::of (juce::Time::getCurrentTime()));
     for (int l = 0; l < fgl::numLanes; ++l)
         if (std::any_of (twice.begin(), twice.end(), [l] (const fgl::NoteEvent& e) { return e.lane == l && e.isNoteOn(); }))
-            write (target.getChildFile (juce::String (l + 1).paddedLeft ('0', 2) + " " + fgl::laneName (l) + ".wav"), loopOf (l));
+            write (target.getChildFile (juce::String (l + 1).paddedLeft ('0', 2) + " " + fgl::laneName (l) + stamp + ".wav"), loopOf (l));
     return written;
 }
 
@@ -2069,15 +2077,19 @@ juce::String FaseGrooveLeadProcessor::sectionClipName (int partIndex)
     return section == (int) fgl::Section::main ? juce::String ("Main groove") : juce::String (fgl::sectionName (section));
 }
 
-juce::File FaseGrooveLeadProcessor::writeSongSectionClip (int partIndex, ClipPart part) const
+juce::File FaseGrooveLeadProcessor::writeSongSectionClip (int partIndex, ClipPart part, juce::Time when) const
+{
+    auto folder = clipFolder();
+    if (! folder.createDirectory())
+        folder = juce::File::getSpecialLocation (juce::File::tempDirectory);
+    return writeSongSectionTo (folder, {}, partIndex, part, when);
+}
+
+juce::File FaseGrooveLeadProcessor::writeSongSectionTo (const juce::File& folder, const juce::String& prefix, int partIndex, ClipPart part, juce::Time when) const
 {
     const auto parts = songArrangementParts();
     if (! juce::isPositiveAndBelow (partIndex, (int) parts.size()) || parts[(size_t) partIndex].bars <= 0)
         return {};
-
-    auto folder = clipFolder();
-    if (! folder.createDirectory())
-        folder = juce::File::getSpecialLocation (juce::File::tempDirectory);
 
     const auto& section = parts[(size_t) partIndex];
     std::vector<fgl::GrooveEngine::Marker> markers;
@@ -2085,7 +2097,7 @@ juce::File FaseGrooveLeadProcessor::writeSongSectionClip (int partIndex, ClipPar
     const auto name = "Lead " + sectionClipName (partIndex) + " - "
                     + juce::String (fgl::GrooveEngine::basePattern (currentSettings()).name)
                     + " " + juce::String (juce::roundToInt (exportBpm())) + "bpm" + (part == ClipPart::tracks ? " (tracks)" : "");
-    auto file = folder.getChildFile (juce::File::createLegalFileName (name.replace ("'", "")) + ".mid");
+    auto file = folder.getChildFile (FaseGroove::FileStamp::add (juce::File::createLegalFileName (prefix + name.replace ("'", "")), when) + ".mid");
     return writeMidiFileSafely (midiFromEvents (sectionEvents, section.bars * 4.0, &markers, part, name), file) ? file : juce::File();
 }
 
@@ -2094,14 +2106,10 @@ int FaseGrooveLeadProcessor::saveSongSections (const juce::File& folder, ClipPar
     if (! folder.createDirectory())
         return 0;
     int written = 0;
+    const auto when = juce::Time::getCurrentTime();   // one export, one date
     for (int i = 0; i < numSongParts; ++i)
-        if (const auto file = writeSongSectionClip (i, part); file.existsAsFile())
-        {
-            const auto target = folder.getChildFile (juce::String (i + 1).paddedLeft ('0', 2) + " " + file.getFileName());
-            juce::TemporaryFile temp (target);   // the one already there stays until the copy is whole
-            if (file.copyFileTo (temp.getFile()) && temp.overwriteTargetFileWithTemporary())
-                ++written;
-        }
+        if (writeSongSectionTo (folder, juce::String (i + 1).paddedLeft ('0', 2) + " ", i, part, when).existsAsFile())
+            ++written;
     return written;
 }
 
@@ -2128,7 +2136,7 @@ bool FaseGrooveLeadProcessor::savePreset (const juce::String& name)
     const auto clean = juce::File::createLegalFileName (name.trim());
     if (clean.isEmpty() || ! presetFolder().createDirectory())
         return false;
-    return presetFolder().getChildFile (clean + ".fglpreset").replaceWithText (snapshot());
+    return presetFolder().getChildFile (FaseGroove::FileStamp::add (clean) + ".fglpreset").replaceWithText (snapshot());
 }
 
 bool FaseGrooveLeadProcessor::loadPreset (const juce::File& file)
@@ -2149,7 +2157,7 @@ bool FaseGrooveLeadProcessor::saveGroove (const juce::String& name)
     // The grid as you hear it (in the A-D order), with its velocities.
     const auto p = displayedPattern();
     juce::XmlElement xml ("FaseGrooveLeadGroove");
-    xml.setAttribute ("name", clean);
+    xml.setAttribute ("name", FaseGroove::FileStamp::without (clean));
     for (int l = 0; l < fgl::numLanes; ++l)
     {
         juce::String levels, chances, rolls;
@@ -2166,7 +2174,7 @@ bool FaseGrooveLeadProcessor::saveGroove (const juce::String& name)
         lane->setAttribute ("chance", chances);
         lane->setAttribute ("roll", rolls);
     }
-    return xml.writeTo (grooveFolder().getChildFile (clean + ".fglgroove"));
+    return xml.writeTo (grooveFolder().getChildFile (FaseGroove::FileStamp::add (clean) + ".fglgroove"));
 }
 
 bool FaseGrooveLeadProcessor::loadGroove (const juce::File& file)

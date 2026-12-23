@@ -4,8 +4,9 @@
 
 All notable changes to **Fase Groove Lead**.
 
-## [Unreleased]
+## [0.4.0] — 2026-12-23
 
+- **Date and time in every file.** Dragged clips, saved MIDI, the whole song, song sections, WAV files, stems, presets and grooves have the date and time in their name, for example `Lead Groove 124bpm 8 bars 2026-12-23_18-05-42.mid`. Files of one export share the same date; the name of the track in the DAW stays without it. Files already saved keep their name.
 - The groove generator knows three more genre rows, outside the browser (used by Fase Groove Arranger): Latin House (montuno lines), Techno (sparse offbeat stabs, a hypnotic 16th arp) and Electro House (syncopated stabs and power hits); their sections and fills follow Afro and Dance Stabs. The browser and every existing groove stay as they were.
 
 ## [0.3.0] — 2026-12-18

@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include "FileStamp.h"
 #include "LinkClient.h"
 #include "LinkFile.h"
 #include "PlayClock.h"
@@ -286,7 +287,10 @@ public:
     static bool writeMidiFileSafely (const juce::MidiFile&, const juce::File& target);
     /** Writes the clip into Documents/Fase Groove Lead/MIDI clips and returns the file. */
     juce::File writeMidiClip (int bars, ClipPart part) const;
-    juce::String clipFileName (int bars, ClipPart part) const;
+    /** The clip's name without date or extension: also the name of its track. */
+    juce::String clipName (int bars, ClipPart part) const;
+    /** The name of its file, with date and time. */
+    juce::String clipFileName (int bars, ClipPart part, juce::Time when = juce::Time::getCurrentTime()) const;
     int clipLengthInBars (int bars) const;
 
     // Song arrangement: Intro, Main, Break, Build-up, Drop, Outro (the order of fgl::defaultArrangement).
@@ -298,7 +302,7 @@ public:
     void resetSongPart (int part);           // back to the groove as it is
     void resetSong();
     /** One section of the song as a clip, named after it (empty file if the section is left out). */
-    juce::File writeSongSectionClip (int partIndex, ClipPart part) const;
+    juce::File writeSongSectionClip (int partIndex, ClipPart part, juce::Time when = juce::Time::getCurrentTime()) const;
     /** Writes every section of the song as its own .mid file; returns how many were written. */
     int saveSongSections (const juce::File& folder, ClipPart) const;
 
@@ -431,6 +435,7 @@ private:
     juce::ValueTree stateTree() const;
     void applyStateTree (const juce::ValueTree&);
 
+    juce::File writeSongSectionTo (const juce::File& folder, const juce::String& prefix, int partIndex, ClipPart part, juce::Time when) const;
     juce::MidiFile midiFromEvents (const std::vector<fgl::NoteEvent>&, double beats,
                                    const std::vector<fgl::GrooveEngine::Marker>*, ClipPart, const juce::String& name) const;
 
